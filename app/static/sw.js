@@ -47,6 +47,7 @@ const SHELL = [
     "/static/js/local-api.js",
     "/static/js/persist.js",
     "/static/js/reorder.js",
+    "/static/js/viewport.js",
     "/static/js/app.js",
     "/static/js/pager.js",
     "/static/js/home.js",

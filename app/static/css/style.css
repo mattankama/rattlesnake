@@ -451,6 +451,14 @@ svg {
     max-width: var(--shell);
 }
 
+/* iOS can leave the keyboard's offset behind after the keyboard has gone, which
+   strands everything pinned that far up the screen. viewport.js sets the class
+   and the distance only while that is true, so a healthy phone never matches
+   this rule. Anything else given `position: fixed` belongs in the list. */
+.viewport-stuck :is(.timer-bar, .complete-bar, .aura, .pager) {
+    translate: 0 var(--pin-shift);
+}
+
 /* Home's create action is not chrome — it is the last thing in the page, a
    standalone pill on the canvas. No glass, no pinned bar, and no rule above it:
    grouping in this system is a surface, and a lone pill needs neither. */
