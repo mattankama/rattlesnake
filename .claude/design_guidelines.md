@@ -128,6 +128,8 @@ Archivo was chosen for three reasons: it carries a genuine `wdth` axis (62–125
 
 **Session.** The rest timer is a glass capsule floating over the scrolling content, not a bar occupying space above it. Each exercise is a card containing its name, its instance selector, its set rows, and a full-width ghost `+ Add Set`. Pressing and holding the name reorders the card; the set rows are excluded, because they own a swipe of their own. The bottom bar is glass with a solid ember `Complete Session`.
 
+**Anything pinned must be listed in the `.viewport-stuck` rule** in `style.css`. iOS can leave the keyboard's offset behind after the keyboard has closed, which strands every `position: fixed` element partway up the screen; `viewport.js` measures the leftover and that rule takes it back out. A new pinned element that is not in the list will be the one thing left behind. See [ADR 0007](../docs/adr/0007-pinned-chrome-corrects-a-stuck-viewport.md).
+
 **The set row** is the most important component in the app. It is a sliding surface over a parked delete panel:
 
 ```

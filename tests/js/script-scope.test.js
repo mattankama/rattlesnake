@@ -1,7 +1,7 @@
 /**
  * The data layer must survive sharing a scope with the screens.
  *
- * Every file ships as a plain <script>, so all ten of them land in one global
+ * Every file ships as a plain <script>, so all of them land in one global
  * scope in load order. local-api.js and session.js/routine.js both wanted the
  * names `updateSet`, `addSet`, `completeSession` and `deleteRoutine`; the screen
  * scripts load last, so their versions won and four API routes silently ran UI
@@ -22,9 +22,10 @@ const vm = require("node:vm");
 
 const JS = path.join(__dirname, "../../app/static/js");
 
-// Every file that wraps itself in a namespace, data layer or not: reorder.js
-// is screen code, but it ships the same way and must leak just as little.
-const NAMESPACED = ["store.js", "local-api.js", "persist.js", "reorder.js"];
+// Every file that wraps itself in a namespace, data layer or not: reorder.js and
+// viewport.js are screen code, but they ship the same way and must leak just as
+// little.
+const NAMESPACED = ["store.js", "local-api.js", "persist.js", "reorder.js", "viewport.js"];
 const SCREENS = ["app.js", "pager.js", "home.js", "progress.js", "routine.js", "session.js"];
 
 /** Every name these files declare at the top of a line — near enough to scope. */
@@ -41,6 +42,7 @@ function declaredNames(files) {
 
 // The order base.html loads them in, then the screen scripts every page adds.
 const LOAD_ORDER = [
+    "viewport.js",
     "store.js",
     "local-api.js",
     "persist.js",
@@ -109,6 +111,7 @@ test("script scope", async (t) => {
         assert.equal(typeof page.RattlesnakeAPI.handleRequest, "function");
         assert.equal(typeof page.RattlesnakePersist.boot, "function");
         assert.equal(typeof page.RattlesnakeReorder.bind, "function");
+        assert.equal(typeof page.RattlesnakeViewport.bind, "function");
     });
 
     await t.test("the namespaced modules leak no bare globals", () => {

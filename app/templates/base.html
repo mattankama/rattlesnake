@@ -33,6 +33,10 @@
 
     {% block content %}{% endblock %}
 
+    <!-- Holds the pinned chrome in place when iOS leaves a keyboard's offset
+         behind. On every page, because the offset can follow you to the next. -->
+    <script src="{{ url_for('static', filename='js/viewport.js') }}"></script>
+
     <!-- The data layer, in dependency order: the store, the API that reads and
          writes it, and the IndexedDB mirror that outlives the tab. app.js wires
          them together and every screen script below depends on that. -->
